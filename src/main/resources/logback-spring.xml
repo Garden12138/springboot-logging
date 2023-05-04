@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+configuration 包含以下属性：
+scan：设置是否扫描配置文件，当设置为true时，配置文件若发生变更，将会被重新加载。默认值为true。
+scanPeriod：设置扫描配置文件的时间间隔。默认的时间间隔为1分钟，单位为毫秒。
+debug：是否打印出logback内部日志信息，设置为true时，实时查看logback运行状态。默认值为false。
+-->
+<configuration>
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <!-- 定义日志所属业务系统名称 -->
+    <property name="APP_NAME" value="springboot-logging"/>
+    <!-- 定义日志文件的路径 -->
+    <property name="LOG_PATH" value="${user.home}/${APP_NAME}/logs"/>
+    <!-- 定义日志的文件名 -->
+    <property name="LOG_FILE" value="${LOG_PATH}/logback-customize.log"/>
+
+    <!-- 配置日志文件滚动记录 -->
+    <appender name="APPLICATION"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <!-- 指定日志文件的名称 -->
+        <file>${LOG_FILE}</file>
+        <!-- 设置滚动策略，最常用的滚动策略为时间滚动策略TimeBasedRollingPolicy，它根据时间来制定滚动策略，既负责滚动也负责触发滚动。-->
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- 设置发生滚动时，文件名称格式：
+                %d{yyyy-MM-dd}：按天进行日志滚动
+                %i：当文件大小超过maxFileSize时，按照i进行文件滚动
+            -->
+            <fileNamePattern>${LOG_FILE}.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <!-- 设置保留的归档文件的最大数量，超出数量就删除旧文件。假设设置每天滚动且maxHistory是7，则只保存最近7天的文件，删除之前的旧文件（为归档而创建的目录也会被删除）。-->
+            <maxHistory>7</maxHistory>
+            <!-- 设置日志文件超过maxFileSize指定的大小时，根据上面提到的%i进行日志文件滚动该设置必须配置timeBasedFileNamingAndTriggeringPolicy -->
+            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>50MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+        </rollingPolicy>
+
+        <!-- 指定日志输出格式：
+            %d表示日期时间
+            %thread表示线程名
+            %-5level：级别从左显示5个字符宽度
+            %logger{50} 表示logger名字最长50个字符，否则按照句点分割
+            %line 表示日志输出所在函数
+            %msg：日志消息
+            %n是换行符
+        -->
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [ %thread ] - [ %-5level ] [ %logger{50} : %line ] - %msg%n</pattern>
+        </layout>
+
+    </appender>
+
+    <!-- 配置控制台输出 -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+
+        <!-- 指定日志输出格式：
+            %d表示日期时间，%green 绿色
+            %thread表示线程名，%magenta 洋红色
+            %-5level：级别从左显示5个字符宽度 %highlight 高亮色
+            %logger{36} 表示logger名字最长36个字符，否则按照句点分割 %yellow 黄色
+            %msg：日志消息
+            %n是换行符
+        -->
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>%green(%d{yyyy-MM-dd HH:mm:ss.SSS}) [%magenta(%thread)] %highlight(%-5level) %yellow(%logger{36}): %msg%n</pattern>
+        </layout>
+
+    </appender>
+
+    <!-- 指定所有logger级别 -->
+    <root level="info">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="APPLICATION"/>
+    </root>
+
+</configuration>
