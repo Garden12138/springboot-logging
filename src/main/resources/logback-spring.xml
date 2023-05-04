@@ -54,7 +54,7 @@ debug：是否打印出logback内部日志信息，设置为true时，实时查�
         </encoder>
     </appender>
 
-    <!-- 指定所有logger级别 -->
+    <!-- 指定所有logger级别，日志级别：TRACE < DEBUG < INFO < WARN < ERROR -->
     <root level="info">
         <appender-ref ref="CONSOLE" />
         <appender-ref ref="APPLICATION" />
