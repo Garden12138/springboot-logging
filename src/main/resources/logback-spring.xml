@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+configuration 包含以下属性：
+scan：设置是否扫描配置文件，当设置为true时，配置文件若发生变更，将会被重新加载。默认值为true。
+scanPeriod：设置扫描配置文件的时间间隔。默认的时间间隔为1分钟，单位为毫秒。
+debug：是否打印出logback内部日志信息，设置为true时，实时查看logback运行状态。默认值为false。
+-->
+<configuration >
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+
+    <!-- 定义日志所属业务系统名称 -->
+    <property name="APP_NAME" value="springboot-logging" />
+    <!-- 定义日志文件的路径 -->
+    <property name="LOG_PATH" value="${user.home}/${APP_NAME}/logs" />
+    <!-- 定义日志的文件名 -->
+    <property name="LOG_FILE" value="${LOG_PATH}/logback-general.log" />
+
+    <!-- 配置日志文件滚动记录 -->
+    <appender name="APPLICATION"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <!-- 指定日志文件的名称 -->
+        <file>${LOG_FILE}</file>
+
+        <!-- 指定编码器文件格式使用默认定义：
+            https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/logging/logback/DefaultLogbackConfiguration.java
+        -->
+        <encoder>
+            <pattern>${FILE_LOG_PATTERN}</pattern>
+        </encoder>
+
+        <!-- 设置滚动策略，最常用的滚动策略为时间滚动策略SizeAndTimeBasedRollingPolicy，它根据时间来制定滚动策略，既负责滚动也负责触发滚动。-->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_FILE}.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <!-- 设置保留的归档文件的最大数量，超出数量就删除旧文件。假设设置每天滚动且maxHistory是7，则只保存最近7天的文件，删除之前的旧文件（为归档而创建的目录也会被删除）。-->
+            <maxHistory>7</maxHistory>
+            <!-- 设置日志文件超过maxFileSize指定的大小 -->
+            <maxFileSize>50MB</maxFileSize>
+            <!-- 所有日志文件的大小（可选项）超出这个大小时，旧的日志文件将会被异步删除，需要配合maxHistory属性一起使用。 -->
+            <totalSizeCap>2GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+    <!-- 配置控制台输出 -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <!-- 指定编码器文件格式使用默认定义：
+            https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/logging/logback/DefaultLogbackConfiguration.java
+            字符集为utf-8
+        -->
+        <encoder>
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+            <charset>utf8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 指定所有logger级别 -->
+    <root level="info">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="APPLICATION" />
+    </root>
+
+</configuration>
