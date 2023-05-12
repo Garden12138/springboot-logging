@@ -47,7 +47,7 @@ debug：是否打印出logback内部日志信息，设置为true时，实时查�
             %n是换行符
         -->
         <layout class="ch.qos.logback.classic.PatternLayout">
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [ %thread ] - [ %-5level ] [ %logger{50} : %line ] - %msg%n</pattern>
+            <pattern>[%d{yyyy-MM-dd HH:mm:ss.SSS}] [${HOSTNAME}] [%thread] %level %logger{36}@%method:%line - %msg%n</pattern>
         </layout>
 
     </appender>
@@ -64,7 +64,7 @@ debug：是否打印出logback内部日志信息，设置为true时，实时查�
             %n是换行符
         -->
         <layout class="ch.qos.logback.classic.PatternLayout">
-            <pattern>%green(%d{yyyy-MM-dd HH:mm:ss.SSS}) [%magenta(%thread)] %highlight(%-5level) %yellow(%logger{36}): %msg%n</pattern>
+            <pattern>[%green(%d{yyyy-MM-dd HH:mm:ss.SSS})] [%red(${HOSTNAME})] [%magenta(%thread)] %highlight(%-5level) %yellow(%logger{36}@%method:%line): %msg%n</pattern>
         </layout>
 
     </appender>
