@@ -1,8 +1,6 @@
-2023-05-04 15:45:58.901 [ main ] - [ INFO  ] [ c.g.s.SpringbootLoggingApplicationTests : 55 ] - Starting SpringbootLoggingApplicationTests using Java 1.8.0_341 on WINDOWS-ECSBFQF with PID 21276 (started by EDY in D:\Program Files\Gitee\springboot-logging)
-2023-05-04 15:45:58.910 [ main ] - [ INFO  ] [ c.g.s.SpringbootLoggingApplicationTests : 645 ] - No active profile set, falling back to 1 default profile: "default"
-2023-05-04 15:46:06.025 [ main ] - [ INFO  ] [ c.g.s.SpringbootLoggingApplicationTests : 61 ] - Started SpringbootLoggingApplicationTests in 8.881 seconds (JVM running for 13.99)
-2023-05-04 15:46:08.307 [ main ] - [ INFO  ] [ c.g.s.SpringbootLoggingApplicationTests : 17 ] - loggerTest => logback testing
-2023-05-04 15:50:50.718 [ main ] - [ INFO  ] [ c.g.s.SpringbootLoggingApplicationTests : 55 ] - Starting SpringbootLoggingApplicationTests using Java 1.8.0_341 on WINDOWS-ECSBFQF with PID 10184 (started by EDY in D:\Program Files\Gitee\springboot-logging)
-2023-05-04 15:50:50.737 [ main ] - [ INFO  ] [ c.g.s.SpringbootLoggingApplicationTests : 645 ] - No active profile set, falling back to 1 default profile: "default"
-2023-05-04 15:50:57.406 [ main ] - [ INFO  ] [ c.g.s.SpringbootLoggingApplicationTests : 61 ] - Started SpringbootLoggingApplicationTests in 8.442 seconds (JVM running for 13.757)
-2023-05-04 15:50:58.433 [ main ] - [ INFO  ] [ c.g.s.SpringbootLoggingApplicationTests : 23 ] - lombokTest => logback testing
+[2023-05-11 12:19:12.525] [WINDOWS-ECSBFQF] [main] INFO c.g.s.SpringbootLoggingApplicationTests@logStarting:55 - Starting SpringbootLoggingApplicationTests using Java 1.8.0_341 on WINDOWS-ECSBFQF with PID 8500 (started by EDY in D:\Program Files\Gitee\springboot-logging)
+[2023-05-11 12:19:12.532] [WINDOWS-ECSBFQF] [main] INFO c.g.s.SpringbootLoggingApplicationTests@logStartupProfileInfo:645 - No active profile set, falling back to 1 default profile: "default"
+[2023-05-11 13:27:18.039] [WINDOWS-ECSBFQF] [main] INFO c.g.s.SpringbootLoggingApplicationTests@logStarted:61 - Started SpringbootLoggingApplicationTests in 7.002 seconds (JVM running for 10.684)
+[2023-05-12 11:48:00.000] [WINDOWS-ECSBFQF] [main] INFO c.g.s.SpringbootLoggingApplicationTests@lombokTest:23 - lombokTest => logback testing
+[2023-05-12 11:49:00.000] [WINDOWS-ECSBFQF] [main] ERROR c.g.s.SpringbootLoggingApplicationTests@lombokTest:23 - lombokTest => logback err
+[2023-05-12 12:03:00.000] [WINDOWS-ECSBFQF] [main] ERROR c.g.s.SpringbootLoggingApplicationTests@lombokTest:23 - lombokTest => logback err2
