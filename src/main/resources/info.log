@@ -18,3 +18,8 @@
 2023-05-05 11:51:01,246 INFO org.springframework.boot.SpringApplication [main] No active profile set, falling back to 1 default profile: "default"
 2023-05-05 11:51:09,810 INFO org.springframework.boot.StartupInfoLogger [main] Started SpringbootLoggingApplicationTests in 10.497 seconds (JVM running for 19.853)
 2023-05-05 11:51:11,001 INFO com.garden.springbootlogging.SpringbootLoggingApplicationTests [main] lombokTest => log4j2 testing
+2023-05-05 14:37:45,203 INFO org.springframework.boot.StartupInfoLogger [main] Starting SpringbootLoggingApplicationTests using Java 1.8.0_341 on WINDOWS-ECSBFQF with PID 22888 (started by EDY in D:\Program Files\Gitee\springboot-logging)
+2023-05-05 14:37:45,260 INFO org.springframework.boot.SpringApplication [main] No active profile set, falling back to 1 default profile: "default"
+2023-05-05 14:37:53,516 INFO org.springframework.boot.StartupInfoLogger [main] Started SpringbootLoggingApplicationTests in 11.407 seconds (JVM running for 22.087)
+2023-05-05 15:37:55,103 INFO com.garden.springbootlogging.SpringbootLoggingApplicationTests [main] loggerTest => log4j2 testing
+2023-05-05 15:37:55,103 ERROR com.garden.springbootlogging.SpringbootLoggingApplicationTests [main] loggerTest => log4j2 err
