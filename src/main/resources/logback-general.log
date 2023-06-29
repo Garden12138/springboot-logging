@@ -5,4 +5,6 @@
 2023-05-04 16:19:40.423  INFO 16080 --- [main] c.g.s.SpringbootLoggingApplicationTests  : Starting SpringbootLoggingApplicationTests using Java 1.8.0_341 on WINDOWS-ECSBFQF with PID 16080 (started by EDY in D:\Program Files\Gitee\springboot-logging)
 2023-05-04 16:19:40.427  INFO 16080 --- [main] c.g.s.SpringbootLoggingApplicationTests  : No active profile set, falling back to 1 default profile: "default"
 2023-05-04 16:19:46.208  INFO 16080 --- [main] c.g.s.SpringbootLoggingApplicationTests  : Started SpringbootLoggingApplicationTests in 7.433 seconds (JVM running for 11.869)
-2023-05-04 16:19:47.109  INFO 16080 --- [main] c.g.s.SpringbootLoggingApplicationTests  : lombokTest => logback testing
+2023-05-14 17:58:51.109  INFO 16080 --- [main] c.g.s.SpringbootLoggingApplicationTests  : lombokTest => logback testing
+2023-05-14 18:14:52.109  ERROR 16080 --- [main] c.g.s.SpringbootLoggingApplicationTests  : lombokTest => logback err
+2023-05-14 18:15:52.109  ERROR 16080 --- [main] c.g.s.SpringbootLoggingApplicationTests  : lombokTest => logback err3 ttttttttt
